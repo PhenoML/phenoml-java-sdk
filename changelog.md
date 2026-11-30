@@ -1,3 +1,21 @@
+## [20.0.0] - 2026-11-30
+### Breaking Changes
+- **`PhenomlClient.agent()`, `.cohort()`, `.tools()`, `.voice()`, and `.workflows()`** — all five top-level resource accessors (and their `Async` counterparts) have been removed along with every client, request, response, and error type in those packages; remove all references and migrate to the replacement API surface.
+- **Typed error classes across `agent`, `tools`, `voice`, and `workflows` packages** — all package-specific error types (e.g., `NotFoundError`, `UnauthorizedError`, `ForbiddenError`, `InternalServerError`, `GatewayTimeoutError`, `BadRequestError`) have been removed; replace all `catch` blocks with `catch (PhenomlClientApiException e)` and inspect `e.statusCode()`.
+- **`AsyncLang2FhirClient.search()` and `SearchRequest` / `SearchResponse`** — both `search()` overloads and their associated request/response types have been removed from the `lang2fhir` package; remove all call sites and migrate to an alternative endpoint.
+- **Workflow, MCP, and cohort request/response model types** — all request, response, and supporting model classes across the `workflows`, `tools.mcpservers`, `tools.mcptools`, and `cohort` packages have been removed; delete all imports and usages.
+- See full changelog for all changes
+
+### Added
+- **`PhenomlClient.fhir2OmopBatch()` / `AsyncPhenomlClient.fhir2OmopBatch()`** — new top-level accessor returning `Fhir2OmopBatchClient` / `AsyncFhir2OmopBatchClient` for batch FHIR-to-OMOP conversion jobs.
+- **`AsyncLang2FhirClient.deidentify()` and `AsyncRawLang2FhirClient.deidentify()`** — new alpha PHI-redaction endpoint (six overloads each) that accepts a PDF, PNG, JPEG, or TIFF document and returns a redacted image-only PDF following the HIPAA Safe Harbor method; dedicated instances only.
+- **`DeidentifyRequest`** — new request type for the `deidentify()` endpoint in the `lang2fhir` package.
+- **`fhir2omopbatch.errors.ClientClosedRequestError` and `ContentTooLargeError`**, **`lang2fhir.errors.ContentTooLargeError`** — new typed error classes for HTTP 499 and HTTP 413 responses from the respective endpoints.
+- **`CreateOmopResponse.getVisitComponentContexts()`** — new optional field and corresponding builder method returning compatibility assessments for explicit Encounter components.
+
+### Changed
+- **`AsyncLang2FhirClient.documentMulti()` and `AsyncRawLang2FhirClient.documentMulti()` page-classification behavior** — default behavior now keeps all pages for extraction; `page_classifications` is omitted from the response unless `config.split_classifications` is explicitly set.
+
 ## [19.0.0] - 2026-11-02
 ### Breaking Changes
 - **`ResourceReviewRemediated.getAction()`** — now returns `Optional<ResourceReviewRemediatedAction>` instead of `Optional<String>`; replace `Builder.action(String)` / `Builder.action(Optional<String>)` calls with the corresponding `ResourceReviewRemediatedAction` enum overloads.
