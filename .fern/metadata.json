@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.191.2",
+  "cliVersion": "5.241.0",
   "generatorName": "fernapi/fern-java-sdk",
   "generatorVersion": "4.32.4",
   "generatorConfig": {
@@ -10,10 +10,10 @@
     "enable-wire-tests": true,
     "publish-to": "central"
   },
-  "originGitCommit": "a0adcae40323cfba41fce975d30fc2a650999ced",
+  "originGitCommit": "595001c4a40917db1b254d515997b2197feb55c5",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "requestedVersion": "AUTO",
   "ciProvider": "unknown",
-  "sdkVersion": "19.0.0"
+  "sdkVersion": "19.0.1"
 }

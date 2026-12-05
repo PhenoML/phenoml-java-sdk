@@ -10,6 +10,8 @@ public final class ReferenceDiagnosticOutcome {
     public static final ReferenceDiagnosticOutcome CONFLICTING =
             new ReferenceDiagnosticOutcome(Value.CONFLICTING, "CONFLICTING");
 
+    public static final ReferenceDiagnosticOutcome DERIVED = new ReferenceDiagnosticOutcome(Value.DERIVED, "DERIVED");
+
     public static final ReferenceDiagnosticOutcome UNRESOLVED =
             new ReferenceDiagnosticOutcome(Value.UNRESOLVED, "UNRESOLVED");
 
@@ -54,6 +56,8 @@ public final class ReferenceDiagnosticOutcome {
         switch (value) {
             case CONFLICTING:
                 return visitor.visitConflicting();
+            case DERIVED:
+                return visitor.visitDerived();
             case UNRESOLVED:
                 return visitor.visitUnresolved();
             case AMBIGUOUS:
@@ -71,6 +75,8 @@ public final class ReferenceDiagnosticOutcome {
         switch (value) {
             case "CONFLICTING":
                 return CONFLICTING;
+            case "DERIVED":
+                return DERIVED;
             case "UNRESOLVED":
                 return UNRESOLVED;
             case "AMBIGUOUS":
@@ -91,6 +97,8 @@ public final class ReferenceDiagnosticOutcome {
 
         UNSUPPORTED,
 
+        DERIVED,
+
         UNKNOWN
     }
 
@@ -102,6 +110,8 @@ public final class ReferenceDiagnosticOutcome {
         T visitConflicting();
 
         T visitUnsupported();
+
+        T visitDerived();
 
         T visitUnknown(String unknownType);
     }
