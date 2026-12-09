@@ -2,7 +2,7 @@
   "metadata": {
     "language": "java",
     "packageName": "com.phenoml.maven:phenoml-java-sdk",
-    "sdkVersion": "19.0.1",
+    "sdkVersion": "20.0.0",
     "specCommit": "187b768dc3f2eda82c211c214e426a63985aae60",
     "generatorName": "fernapi/fern-java-sdk"
   },
