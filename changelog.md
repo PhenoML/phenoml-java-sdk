@@ -1,6 +1,20 @@
-## 19.0.1 - 2026-12-09
-* SDK regeneration
-* Unable to analyze changes with AI, incrementing PATCH version.
+## 20.0.0 - 2026-12-09
+
+### Breaking Changes
+* **`PhenomlClient.agent()`, `PhenomlClient.cohort()`, `PhenomlClient.tools()`, `PhenomlClient.voice()`, and `PhenomlClient.workflows()`** — remove calls and imports for these deprecated APIs, or pin `19.0.0` while migrating.
+* **`Lang2FhirClient.search()`** — move structured FHIR searches to `client.fhir().search()` and pin `19.0.0` if you still depend on natural-language search.
+* **`DocumentConfig.Builder.pageFilter()`** — replace page filters with `splitClassifications(...)` entries that use `SplitClassificationOperation.DROP` for pages to exclude.
+
+### Added
+* **`PhenomlClient.fhir2OmopBatch()`** — submit FHIR data for asynchronous OMOP conversion, with uploads up to 64 MiB per item.
+* **`Lang2FhirClient.deidentify()`** — redact identifying information while keeping clinical content, clinician and facility names, relative dates, and ages under 90 readable.
+* **`OmopTables.getNote()` and `OmopTables.getVisitDetail()`** — read NOTE rows converted from inline FHIR `DocumentReference` content and VISIT_DETAIL rows for qualifying child encounters.
+* **`CreateOmopResponse.getVisitComponentContexts()`** — inspect how child encounters were linked to their parent visits or converted to standalone visits.
+
+### Changed
+* **`Fhir2OmopBatchClient.getResult()` and `Lang2FhirBatchClient.getResult()`** — retry the call to retrieve the complete result if the download is interrupted.
+* **`fhir2omopbatch.BatchError.getKind()` and `lang2fhirbatch.BatchError.getKind()`** — `result_too_large` can still appear on older items.
+* **`lang2fhirbatch.BatchJob.getTotalItems()`** — the count reflects uploads received before finalization.
 
 ## [19.0.0] - 2026-11-02
 ### Breaking Changes
