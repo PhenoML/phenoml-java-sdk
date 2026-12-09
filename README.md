@@ -12,28 +12,20 @@ Instantiate and use the client with the following:
 package com.example.usage;
 
 import com.phenoml.api.PhenomlClient;
-import com.phenoml.api.resources.agent.types.AgentCreateRequest;
-import java.util.ArrayList;
-import java.util.Arrays;
+import com.phenoml.api.resources.lang2fhir.requests.CreateRequest;
+import com.phenoml.api.resources.lang2fhir.types.CreateRequestResource;
 
 public class Example {
     public static void main(String[] args) {
-        PhenomlClient client = PhenomlClient.builder()
-            .clientId("YOUR_CLIENT_ID")
-            .clientSecret("YOUR_CLIENT_SECRET")
+        PhenomlClient client = PhenomlClient.withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
             .url("https://yourinstance.app.pheno.ml")
             .build();
 
-        client.agent().create(
-            AgentCreateRequest
-                .builder()
-                .name("name")
-                .provider(AgentCreateRequest.Provider.of("provider_id"))
-                .prompts(
-                    new ArrayList<String>(
-                        Arrays.asList("prompt_123", "prompt_456")
-                    )
-                )
+        client.lang2Fhir().create(
+            CreateRequest.builder()
+                .version("R4")
+                .resource(CreateRequestResource.AUTO)
+                .text("Patient reports a persistent cough.")
                 .build()
         );
     }
@@ -49,8 +41,8 @@ import com.phenoml.api.PhenomlClient;
 import com.phenoml.api.core.Environment;
 
 PhenomlClient client = PhenomlClient
-    .builder()
-    .environment(Environment.Default)
+    .withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
+    .environment(Environment.DEFAULT)
     .build();
 ```
 
@@ -62,7 +54,7 @@ You can set a custom base URL when constructing the client.
 import com.phenoml.api.PhenomlClient;
 
 PhenomlClient client = PhenomlClient
-    .builder()
+    .withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
     .url("https://yourinstance.app.pheno.ml")
     .build();
 ```
@@ -75,7 +67,7 @@ When the API returns a non-success status code (4xx or 5xx response), an API exc
 import com.phenoml.api.core.PhenomlClientApiException;
 
 try {
-    client.agent().create(...);
+    client.lang2Fhir().create(request);
 } catch (PhenomlClientApiException e) {
     // Do something with the API exception...
 }
@@ -95,7 +87,7 @@ import okhttp3.OkHttpClient;
 OkHttpClient customClient = ...;
 
 PhenomlClient client = PhenomlClient
-    .builder()
+    .withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
     .httpClient(customClient)
     .build();
 ```
@@ -118,7 +110,7 @@ Use the `maxRetries` client option to configure this behavior.
 import com.phenoml.api.PhenomlClient;
 
 PhenomlClient client = PhenomlClient
-    .builder()
+    .withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
     .maxRetries(1)
     .build();
 ```
@@ -133,13 +125,13 @@ import com.phenoml.api.core.RequestOptions;
 
 // Client level
 PhenomlClient client = PhenomlClient
-    .builder()
+    .withCredentials("YOUR_CLIENT_ID", "YOUR_CLIENT_SECRET")
     .timeout(10)
     .build();
 
 // Request level
-client.agent().create(
-    ...,
+client.lang2Fhir().create(
+    request,
     RequestOptions
         .builder()
         .timeout(10)
