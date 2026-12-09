@@ -1,3 +1,7 @@
+## 19.0.1 - 2026-12-09
+* SDK regeneration
+* Unable to analyze changes with AI, incrementing PATCH version.
+
 ## [19.0.0] - 2026-11-02
 ### Breaking Changes
 - **`ResourceReviewRemediated.getAction()`** — now returns `Optional<ResourceReviewRemediatedAction>` instead of `Optional<String>`; replace `Builder.action(String)` / `Builder.action(Optional<String>)` calls with the corresponding `ResourceReviewRemediatedAction` enum overloads.
