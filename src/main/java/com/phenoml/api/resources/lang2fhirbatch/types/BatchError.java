@@ -34,10 +34,10 @@ public final class BatchError {
     /**
      * @return Short stable token to branch on. Item-level kinds: <code>invalid_input</code>
      * (the stored body was not a valid create/document request),
-     * <code>processing_failed</code> (the conversion failed), <code>result_too_large</code> (the
-     * result exceeded the storage cap), <code>input_unavailable</code> (the input
+     * <code>processing_failed</code> (the conversion failed), <code>input_unavailable</code> (the input
      * could not be read), and <code>retries_exhausted</code> / <code>attempts_exhausted</code>
-     * (the item could not complete after repeated interruptions).
+     * (the item could not complete after repeated interruptions). Older
+     * items may still report <code>result_too_large</code> from a previous result size limit.
      * Job-level kinds: <code>timeout</code> (the job did not finish within 36 hours
      * of creation).
      */
@@ -87,10 +87,10 @@ public final class BatchError {
         /**
          * <p>Short stable token to branch on. Item-level kinds: <code>invalid_input</code>
          * (the stored body was not a valid create/document request),
-         * <code>processing_failed</code> (the conversion failed), <code>result_too_large</code> (the
-         * result exceeded the storage cap), <code>input_unavailable</code> (the input
+         * <code>processing_failed</code> (the conversion failed), <code>input_unavailable</code> (the input
          * could not be read), and <code>retries_exhausted</code> / <code>attempts_exhausted</code>
-         * (the item could not complete after repeated interruptions).
+         * (the item could not complete after repeated interruptions). Older
+         * items may still report <code>result_too_large</code> from a previous result size limit.
          * Job-level kinds: <code>timeout</code> (the job did not finish within 36 hours
          * of creation).</p>
          */
@@ -134,10 +134,10 @@ public final class BatchError {
         /**
          * <p>Short stable token to branch on. Item-level kinds: <code>invalid_input</code>
          * (the stored body was not a valid create/document request),
-         * <code>processing_failed</code> (the conversion failed), <code>result_too_large</code> (the
-         * result exceeded the storage cap), <code>input_unavailable</code> (the input
+         * <code>processing_failed</code> (the conversion failed), <code>input_unavailable</code> (the input
          * could not be read), and <code>retries_exhausted</code> / <code>attempts_exhausted</code>
-         * (the item could not complete after repeated interruptions).
+         * (the item could not complete after repeated interruptions). Older
+         * items may still report <code>result_too_large</code> from a previous result size limit.
          * Job-level kinds: <code>timeout</code> (the job did not finish within 36 hours
          * of creation).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
