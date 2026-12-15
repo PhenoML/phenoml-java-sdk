@@ -35,6 +35,8 @@ public final class OmopTables {
 
     private final Optional<List<VisitOccurrenceRow>> visitOccurrence;
 
+    private final Optional<List<VisitDetailRow>> visitDetail;
+
     private final Optional<List<ConditionOccurrenceRow>> conditionOccurrence;
 
     private final Optional<List<DrugExposureRow>> drugExposure;
@@ -49,6 +51,8 @@ public final class OmopTables {
 
     private final Optional<List<ObservationRow>> observation;
 
+    private final Optional<List<NoteRow>> note;
+
     private final Map<String, Object> additionalProperties;
 
     private OmopTables(
@@ -59,6 +63,7 @@ public final class OmopTables {
             Optional<List<DeathRow>> death,
             Optional<List<ObservationPeriodRow>> observationPeriod,
             Optional<List<VisitOccurrenceRow>> visitOccurrence,
+            Optional<List<VisitDetailRow>> visitDetail,
             Optional<List<ConditionOccurrenceRow>> conditionOccurrence,
             Optional<List<DrugExposureRow>> drugExposure,
             Optional<List<ProcedureOccurrenceRow>> procedureOccurrence,
@@ -66,6 +71,7 @@ public final class OmopTables {
             Optional<List<DeviceExposureRow>> deviceExposure,
             Optional<List<SpecimenRow>> specimen,
             Optional<List<ObservationRow>> observation,
+            Optional<List<NoteRow>> note,
             Map<String, Object> additionalProperties) {
         this.location = location;
         this.careSite = careSite;
@@ -74,6 +80,7 @@ public final class OmopTables {
         this.death = death;
         this.observationPeriod = observationPeriod;
         this.visitOccurrence = visitOccurrence;
+        this.visitDetail = visitDetail;
         this.conditionOccurrence = conditionOccurrence;
         this.drugExposure = drugExposure;
         this.procedureOccurrence = procedureOccurrence;
@@ -81,6 +88,7 @@ public final class OmopTables {
         this.deviceExposure = deviceExposure;
         this.specimen = specimen;
         this.observation = observation;
+        this.note = note;
         this.additionalProperties = additionalProperties;
     }
 
@@ -119,6 +127,11 @@ public final class OmopTables {
         return visitOccurrence;
     }
 
+    @JsonProperty("visit_detail")
+    public Optional<List<VisitDetailRow>> getVisitDetail() {
+        return visitDetail;
+    }
+
     @JsonProperty("condition_occurrence")
     public Optional<List<ConditionOccurrenceRow>> getConditionOccurrence() {
         return conditionOccurrence;
@@ -154,6 +167,11 @@ public final class OmopTables {
         return observation;
     }
 
+    @JsonProperty("note")
+    public Optional<List<NoteRow>> getNote() {
+        return note;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -173,13 +191,15 @@ public final class OmopTables {
                 && death.equals(other.death)
                 && observationPeriod.equals(other.observationPeriod)
                 && visitOccurrence.equals(other.visitOccurrence)
+                && visitDetail.equals(other.visitDetail)
                 && conditionOccurrence.equals(other.conditionOccurrence)
                 && drugExposure.equals(other.drugExposure)
                 && procedureOccurrence.equals(other.procedureOccurrence)
                 && measurement.equals(other.measurement)
                 && deviceExposure.equals(other.deviceExposure)
                 && specimen.equals(other.specimen)
-                && observation.equals(other.observation);
+                && observation.equals(other.observation)
+                && note.equals(other.note);
     }
 
     @java.lang.Override
@@ -192,13 +212,15 @@ public final class OmopTables {
                 this.death,
                 this.observationPeriod,
                 this.visitOccurrence,
+                this.visitDetail,
                 this.conditionOccurrence,
                 this.drugExposure,
                 this.procedureOccurrence,
                 this.measurement,
                 this.deviceExposure,
                 this.specimen,
-                this.observation);
+                this.observation,
+                this.note);
     }
 
     @java.lang.Override
@@ -226,6 +248,8 @@ public final class OmopTables {
 
         private Optional<List<VisitOccurrenceRow>> visitOccurrence = Optional.empty();
 
+        private Optional<List<VisitDetailRow>> visitDetail = Optional.empty();
+
         private Optional<List<ConditionOccurrenceRow>> conditionOccurrence = Optional.empty();
 
         private Optional<List<DrugExposureRow>> drugExposure = Optional.empty();
@@ -240,6 +264,8 @@ public final class OmopTables {
 
         private Optional<List<ObservationRow>> observation = Optional.empty();
 
+        private Optional<List<NoteRow>> note = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -252,6 +278,7 @@ public final class OmopTables {
             death(other.getDeath());
             observationPeriod(other.getObservationPeriod());
             visitOccurrence(other.getVisitOccurrence());
+            visitDetail(other.getVisitDetail());
             conditionOccurrence(other.getConditionOccurrence());
             drugExposure(other.getDrugExposure());
             procedureOccurrence(other.getProcedureOccurrence());
@@ -259,6 +286,7 @@ public final class OmopTables {
             deviceExposure(other.getDeviceExposure());
             specimen(other.getSpecimen());
             observation(other.getObservation());
+            note(other.getNote());
             return this;
         }
 
@@ -339,6 +367,17 @@ public final class OmopTables {
             return this;
         }
 
+        @JsonSetter(value = "visit_detail", nulls = Nulls.SKIP)
+        public Builder visitDetail(Optional<List<VisitDetailRow>> visitDetail) {
+            this.visitDetail = visitDetail;
+            return this;
+        }
+
+        public Builder visitDetail(List<VisitDetailRow> visitDetail) {
+            this.visitDetail = Optional.ofNullable(visitDetail);
+            return this;
+        }
+
         @JsonSetter(value = "condition_occurrence", nulls = Nulls.SKIP)
         public Builder conditionOccurrence(Optional<List<ConditionOccurrenceRow>> conditionOccurrence) {
             this.conditionOccurrence = conditionOccurrence;
@@ -416,6 +455,17 @@ public final class OmopTables {
             return this;
         }
 
+        @JsonSetter(value = "note", nulls = Nulls.SKIP)
+        public Builder note(Optional<List<NoteRow>> note) {
+            this.note = note;
+            return this;
+        }
+
+        public Builder note(List<NoteRow> note) {
+            this.note = Optional.ofNullable(note);
+            return this;
+        }
+
         public OmopTables build() {
             return new OmopTables(
                     location,
@@ -425,6 +475,7 @@ public final class OmopTables {
                     death,
                     observationPeriod,
                     visitOccurrence,
+                    visitDetail,
                     conditionOccurrence,
                     drugExposure,
                     procedureOccurrence,
@@ -432,6 +483,7 @@ public final class OmopTables {
                     deviceExposure,
                     specimen,
                     observation,
+                    note,
                     additionalProperties);
         }
 
@@ -444,13 +496,15 @@ public final class OmopTables {
                     || key.equalsIgnoreCase("death")
                     || key.equalsIgnoreCase("observation_period")
                     || key.equalsIgnoreCase("visit_occurrence")
+                    || key.equalsIgnoreCase("visit_detail")
                     || key.equalsIgnoreCase("condition_occurrence")
                     || key.equalsIgnoreCase("drug_exposure")
                     || key.equalsIgnoreCase("procedure_occurrence")
                     || key.equalsIgnoreCase("measurement")
                     || key.equalsIgnoreCase("device_exposure")
                     || key.equalsIgnoreCase("specimen")
-                    || key.equalsIgnoreCase("observation")) {
+                    || key.equalsIgnoreCase("observation")
+                    || key.equalsIgnoreCase("note")) {
                 return;
             }
             this.additionalProperties.put(key, value);
