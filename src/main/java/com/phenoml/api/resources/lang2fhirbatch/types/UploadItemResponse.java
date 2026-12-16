@@ -123,9 +123,10 @@ public final class UploadItemResponse implements IBatchJob {
     }
 
     /**
-     * @return The sealed item count. It is 0 until the job is finalized, so an
-     * upload response always reports 0; poll the job after finalize for the
-     * real count.
+     * @return The number of items in the job. Until the job is finalized, this
+     * counts the items uploaded so far, and an upload response includes
+     * the item it just stored. Finalizing seals the item set, after which
+     * the count does not change.
      */
     @JsonProperty("total_items")
     @java.lang.Override
@@ -285,9 +286,10 @@ public final class UploadItemResponse implements IBatchJob {
 
     public interface TotalItemsStage {
         /**
-         * <p>The sealed item count. It is 0 until the job is finalized, so an
-         * upload response always reports 0; poll the job after finalize for the
-         * real count.</p>
+         * <p>The number of items in the job. Until the job is finalized, this
+         * counts the items uploaded so far, and an upload response includes
+         * the item it just stored. Finalizing seals the item set, after which
+         * the count does not change.</p>
          */
         CreatedAtStage totalItems(int totalItems);
     }
@@ -461,9 +463,10 @@ public final class UploadItemResponse implements IBatchJob {
         }
 
         /**
-         * <p>The sealed item count. It is 0 until the job is finalized, so an
-         * upload response always reports 0; poll the job after finalize for the
-         * real count.</p>
+         * <p>The number of items in the job. Until the job is finalized, this
+         * counts the items uploaded so far, and an upload response includes
+         * the item it just stored. Finalizing seals the item set, after which
+         * the count does not change.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
