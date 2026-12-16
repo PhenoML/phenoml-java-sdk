@@ -53,7 +53,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
     }
 
     /**
-     * @return Whether extraction was successful
+     * @return Whether at least one resource was extracted. Resources that could not be built are left out, and <code>message</code> reports how many failed.
      */
     @JsonProperty("success")
     @java.lang.Override
@@ -71,7 +71,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
     }
 
     /**
-     * @return FHIR transaction Bundle containing all extracted resources
+     * @return FHIR transaction Bundle containing the resources that were built. Null when <code>success</code> is false.
      */
     @JsonProperty("bundle")
     public Optional<CreateMultiResponseBundle> getBundle() {
@@ -79,7 +79,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
     }
 
     /**
-     * @return Summary of extracted resources
+     * @return Summary of the resources in <code>bundle</code>; empty or null when <code>success</code> is false.
      */
     @JsonProperty("resources")
     public Optional<List<CreateMultiResponseResourcesItem>> getResources() {
@@ -164,7 +164,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
         }
 
         /**
-         * <p>Whether extraction was successful</p>
+         * <p>Whether at least one resource was extracted. Resources that could not be built are left out, and <code>message</code> reports how many failed.</p>
          */
         @JsonSetter(value = "success", nulls = Nulls.SKIP)
         public Builder success(Optional<Boolean> success) {
@@ -192,7 +192,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
         }
 
         /**
-         * <p>FHIR transaction Bundle containing all extracted resources</p>
+         * <p>FHIR transaction Bundle containing the resources that were built. Null when <code>success</code> is false.</p>
          */
         @JsonSetter(value = "bundle", nulls = Nulls.SKIP)
         public Builder bundle(Optional<CreateMultiResponseBundle> bundle) {
@@ -206,7 +206,7 @@ public final class CreateMultiResponse implements ICreateMultiResponse {
         }
 
         /**
-         * <p>Summary of extracted resources</p>
+         * <p>Summary of the resources in <code>bundle</code>; empty or null when <code>success</code> is false.</p>
          */
         @JsonSetter(value = "resources", nulls = Nulls.SKIP)
         public Builder resources(Optional<List<CreateMultiResponseResourcesItem>> resources) {
