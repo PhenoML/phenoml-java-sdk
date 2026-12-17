@@ -1296,6 +1296,7 @@ public class RawLang2FhirBatchClient {
      * The body is the response the item's synchronous multi endpoint would have
      * returned — a <code>DocumentMultiResponse</code> for a document item or a
      * <code>CreateMultiResponse</code> for a create item.
+     * <p>If the download is interrupted, retry this GET to retrieve the complete result.</p>
      * <p>Only a succeeded item has a result: an item that has not succeeded
      * (pending, processing, or failed) is a <code>409</code>, and a result that has
      * expired is a <code>404</code>.</p>
@@ -1309,6 +1310,7 @@ public class RawLang2FhirBatchClient {
      * The body is the response the item's synchronous multi endpoint would have
      * returned — a <code>DocumentMultiResponse</code> for a document item or a
      * <code>CreateMultiResponse</code> for a create item.
+     * <p>If the download is interrupted, retry this GET to retrieve the complete result.</p>
      * <p>Only a succeeded item has a result: an item that has not succeeded
      * (pending, processing, or failed) is a <code>409</code>, and a result that has
      * expired is a <code>404</code>.</p>
