@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 public final class MappingResolution {
     private final Optional<SemanticMappingResult> semanticMapping;
 
+    private final Optional<InferredSourceSystem> inferredSourceSystem;
+
     private final Optional<SpecialtyResolution> specialtyResolution;
 
     private final Optional<String> sourceText;
@@ -44,6 +46,7 @@ public final class MappingResolution {
 
     private MappingResolution(
             Optional<SemanticMappingResult> semanticMapping,
+            Optional<InferredSourceSystem> inferredSourceSystem,
             Optional<SpecialtyResolution> specialtyResolution,
             Optional<String> sourceText,
             MappingResolutionStatus status,
@@ -54,6 +57,7 @@ public final class MappingResolution {
             Optional<AllergyMappingResolution> allergy,
             Map<String, Object> additionalProperties) {
         this.semanticMapping = semanticMapping;
+        this.inferredSourceSystem = inferredSourceSystem;
         this.specialtyResolution = specialtyResolution;
         this.sourceText = sourceText;
         this.status = status;
@@ -68,6 +72,11 @@ public final class MappingResolution {
     @JsonProperty("semantic_mapping")
     public Optional<SemanticMappingResult> getSemanticMapping() {
         return semanticMapping;
+    }
+
+    @JsonProperty("inferred_source_system")
+    public Optional<InferredSourceSystem> getInferredSourceSystem() {
+        return inferredSourceSystem;
     }
 
     @JsonProperty("specialty_resolution")
@@ -114,7 +123,12 @@ public final class MappingResolution {
     }
 
     /**
-     * @return How the selected concept was reached. DIRECT may use an OMOP Maps to relationship; UMLS_BRIDGE identifies resolution through a shared UMLS concept; CONTEXTUAL identifies an explicit transformation of a substance-coded allergy/intolerance statement using its FHIR context. Specialty text uses CONCEPT_NAME, CONCEPT_SYNONYM, UMLS_STRING, then NUCC_LABEL in that order. NUCC_LABEL removes only the grouping prefix from a NUCC preferred term while retaining the full classification and specialization. Omitted when unavailable or no concept was selected.
+     * @return How the selected concept was reached: DIRECT uses vocabulary identity or
+     * Maps to; UMLS_BRIDGE uses a shared UMLS concept; CONTEXTUAL uses allergy
+     * source context. Specialty text routes identify a concept name (CONCEPT_NAME),
+     * English synonym (CONCEPT_SYNONYM), English UMLS string (UMLS_STRING), or
+     * NUCC preferred label (NUCC_LABEL). Omitted when unavailable or no concept
+     * was selected; paths retain matching evidence.
      */
     @JsonProperty("via")
     public Optional<MappingResolutionVia> getVia() {
@@ -155,6 +169,7 @@ public final class MappingResolution {
 
     private boolean equalTo(MappingResolution other) {
         return semanticMapping.equals(other.semanticMapping)
+                && inferredSourceSystem.equals(other.inferredSourceSystem)
                 && specialtyResolution.equals(other.specialtyResolution)
                 && sourceText.equals(other.sourceText)
                 && status.equals(other.status)
@@ -169,6 +184,7 @@ public final class MappingResolution {
     public int hashCode() {
         return Objects.hash(
                 this.semanticMapping,
+                this.inferredSourceSystem,
                 this.specialtyResolution,
                 this.sourceText,
                 this.status,
@@ -208,6 +224,10 @@ public final class MappingResolution {
 
         _FinalStage semanticMapping(SemanticMappingResult semanticMapping);
 
+        _FinalStage inferredSourceSystem(Optional<InferredSourceSystem> inferredSourceSystem);
+
+        _FinalStage inferredSourceSystem(InferredSourceSystem inferredSourceSystem);
+
         _FinalStage specialtyResolution(Optional<SpecialtyResolution> specialtyResolution);
 
         _FinalStage specialtyResolution(SpecialtyResolution specialtyResolution);
@@ -241,7 +261,12 @@ public final class MappingResolution {
         _FinalStage reasonCode(MappingResolutionReasonCode reasonCode);
 
         /**
-         * <p>How the selected concept was reached. DIRECT may use an OMOP Maps to relationship; UMLS_BRIDGE identifies resolution through a shared UMLS concept; CONTEXTUAL identifies an explicit transformation of a substance-coded allergy/intolerance statement using its FHIR context. Specialty text uses CONCEPT_NAME, CONCEPT_SYNONYM, UMLS_STRING, then NUCC_LABEL in that order. NUCC_LABEL removes only the grouping prefix from a NUCC preferred term while retaining the full classification and specialization. Omitted when unavailable or no concept was selected.</p>
+         * <p>How the selected concept was reached: DIRECT uses vocabulary identity or
+         * Maps to; UMLS_BRIDGE uses a shared UMLS concept; CONTEXTUAL uses allergy
+         * source context. Specialty text routes identify a concept name (CONCEPT_NAME),
+         * English synonym (CONCEPT_SYNONYM), English UMLS string (UMLS_STRING), or
+         * NUCC preferred label (NUCC_LABEL). Omitted when unavailable or no concept
+         * was selected; paths retain matching evidence.</p>
          */
         _FinalStage via(Optional<MappingResolutionVia> via);
 
@@ -284,6 +309,8 @@ public final class MappingResolution {
 
         private Optional<SpecialtyResolution> specialtyResolution = Optional.empty();
 
+        private Optional<InferredSourceSystem> inferredSourceSystem = Optional.empty();
+
         private Optional<SemanticMappingResult> semanticMapping = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -293,6 +320,7 @@ public final class MappingResolution {
         @java.lang.Override
         public Builder from(MappingResolution other) {
             semanticMapping(other.getSemanticMapping());
+            inferredSourceSystem(other.getInferredSourceSystem());
             specialtyResolution(other.getSpecialtyResolution());
             sourceText(other.getSourceText());
             status(other.getStatus());
@@ -369,7 +397,12 @@ public final class MappingResolution {
         }
 
         /**
-         * <p>How the selected concept was reached. DIRECT may use an OMOP Maps to relationship; UMLS_BRIDGE identifies resolution through a shared UMLS concept; CONTEXTUAL identifies an explicit transformation of a substance-coded allergy/intolerance statement using its FHIR context. Specialty text uses CONCEPT_NAME, CONCEPT_SYNONYM, UMLS_STRING, then NUCC_LABEL in that order. NUCC_LABEL removes only the grouping prefix from a NUCC preferred term while retaining the full classification and specialization. Omitted when unavailable or no concept was selected.</p>
+         * <p>How the selected concept was reached: DIRECT uses vocabulary identity or
+         * Maps to; UMLS_BRIDGE uses a shared UMLS concept; CONTEXTUAL uses allergy
+         * source context. Specialty text routes identify a concept name (CONCEPT_NAME),
+         * English synonym (CONCEPT_SYNONYM), English UMLS string (UMLS_STRING), or
+         * NUCC preferred label (NUCC_LABEL). Omitted when unavailable or no concept
+         * was selected; paths retain matching evidence.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -379,7 +412,12 @@ public final class MappingResolution {
         }
 
         /**
-         * <p>How the selected concept was reached. DIRECT may use an OMOP Maps to relationship; UMLS_BRIDGE identifies resolution through a shared UMLS concept; CONTEXTUAL identifies an explicit transformation of a substance-coded allergy/intolerance statement using its FHIR context. Specialty text uses CONCEPT_NAME, CONCEPT_SYNONYM, UMLS_STRING, then NUCC_LABEL in that order. NUCC_LABEL removes only the grouping prefix from a NUCC preferred term while retaining the full classification and specialization. Omitted when unavailable or no concept was selected.</p>
+         * <p>How the selected concept was reached: DIRECT uses vocabulary identity or
+         * Maps to; UMLS_BRIDGE uses a shared UMLS concept; CONTEXTUAL uses allergy
+         * source context. Specialty text routes identify a concept name (CONCEPT_NAME),
+         * English synonym (CONCEPT_SYNONYM), English UMLS string (UMLS_STRING), or
+         * NUCC preferred label (NUCC_LABEL). Omitted when unavailable or no concept
+         * was selected; paths retain matching evidence.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "via", nulls = Nulls.SKIP)
@@ -470,6 +508,19 @@ public final class MappingResolution {
         }
 
         @java.lang.Override
+        public _FinalStage inferredSourceSystem(InferredSourceSystem inferredSourceSystem) {
+            this.inferredSourceSystem = Optional.ofNullable(inferredSourceSystem);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "inferred_source_system", nulls = Nulls.SKIP)
+        public _FinalStage inferredSourceSystem(Optional<InferredSourceSystem> inferredSourceSystem) {
+            this.inferredSourceSystem = inferredSourceSystem;
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage semanticMapping(SemanticMappingResult semanticMapping) {
             this.semanticMapping = Optional.ofNullable(semanticMapping);
             return this;
@@ -486,6 +537,7 @@ public final class MappingResolution {
         public MappingResolution build() {
             return new MappingResolution(
                     semanticMapping,
+                    inferredSourceSystem,
                     specialtyResolution,
                     sourceText,
                     status,
@@ -500,6 +552,7 @@ public final class MappingResolution {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("semantic_mapping")
+                    || key.equalsIgnoreCase("inferred_source_system")
                     || key.equalsIgnoreCase("specialty_resolution")
                     || key.equalsIgnoreCase("source_text")
                     || key.equalsIgnoreCase("status")

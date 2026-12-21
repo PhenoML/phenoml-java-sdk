@@ -98,9 +98,6 @@ public final class DocumentMultiRequest {
         return provider;
     }
 
-    /**
-     * @return Context for the patient the document is primarily about. When the document does not name its patient, the bundle's Patient is built from these fields. When it does, the identifier is added to that Patient unless its name, birth date, or gender contradicts these fields.
-     */
     @JsonProperty("primary_patient")
     public Optional<PrimaryPatient> getPrimaryPatient() {
         return primaryPatient;
@@ -224,9 +221,6 @@ public final class DocumentMultiRequest {
 
         _FinalStage provider(String provider);
 
-        /**
-         * <p>Context for the patient the document is primarily about. When the document does not name its patient, the bundle's Patient is built from these fields. When it does, the identifier is added to that Patient unless its name, birth date, or gender contradicts these fields.</p>
-         */
         _FinalStage primaryPatient(Optional<PrimaryPatient> primaryPatient);
 
         _FinalStage primaryPatient(PrimaryPatient primaryPatient);
@@ -422,19 +416,12 @@ public final class DocumentMultiRequest {
             return this;
         }
 
-        /**
-         * <p>Context for the patient the document is primarily about. When the document does not name its patient, the bundle's Patient is built from these fields. When it does, the identifier is added to that Patient unless its name, birth date, or gender contradicts these fields.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         public _FinalStage primaryPatient(PrimaryPatient primaryPatient) {
             this.primaryPatient = Optional.ofNullable(primaryPatient);
             return this;
         }
 
-        /**
-         * <p>Context for the patient the document is primarily about. When the document does not name its patient, the bundle's Patient is built from these fields. When it does, the identifier is added to that Patient unless its name, birth date, or gender contradicts these fields.</p>
-         */
         @java.lang.Override
         @JsonSetter(value = "primary_patient", nulls = Nulls.SKIP)
         public _FinalStage primaryPatient(Optional<PrimaryPatient> primaryPatient) {
